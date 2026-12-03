@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <mconnect_failed_payment_log>
+            <general>
+                <enabled>1</enabled>
+                <mask_email>1</mask_email>
+            </general>
+            <alert>
+                <enabled>1</enabled>
+                <threshold>10</threshold>
+                <window_minutes>15</window_minutes>
+                <cooldown_minutes>60</cooldown_minutes>
+                <recipients/>
+                <sender>general</sender>
+            </alert>
+            <log>
+                <retention_days>30</retention_days>
+            </log>
+        </mconnect_failed_payment_log>
+    </default>
+</config>

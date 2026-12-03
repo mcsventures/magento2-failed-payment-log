@@ -1,0 +1,145 @@
+<?php
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Mconnect\FailedPaymentLog\ViewModel\FailedPayments $viewModel */
+$viewModel = $block->getData('view_model');
+$filters = $viewModel->getFilters();
+$page = $viewModel->getCurrentPage();
+$lastPage = $viewModel->getLastPage();
+$total = $viewModel->getTotal();
+$rows = $viewModel->getRows();
+$tops = [
+    'ip' => [__('Top IP addresses'), 'ip'],
+    'email_hash' => [__('Top emails'), 'email'],
+    'quote_id' => [__('Top carts (quote ID)'), 'quote'],
+];
+?>
+<?php if (!$viewModel->isModuleEnabled()): ?>
+    <div class="message message-warning">
+        <div><?= $escaper->escapeHtml(__('Failed Payment Log is disabled. New failures are not recorded. Enable it in Stores > Configuration > M-Connect Media > Failed Payment Log.')) ?></div>
+    </div>
+<?php endif; ?>
+
+<form method="get" action="<?= $escaper->escapeUrl($viewModel->getFormAction()) ?>" class="admin__fieldset-wrapper-content">
+    <div class="admin__data-grid-header">
+        <label><?= $escaper->escapeHtml(__('Period')) ?>
+            <select name="period" class="admin__control-select">
+                <?php foreach ($viewModel->getPeriodOptions() as $value => $label): ?>
+                    <option value="<?= $escaper->escapeHtmlAttr($value) ?>"<?= $filters['period'] === $value ? ' selected="selected"' : '' ?>><?= $escaper->escapeHtml($label) ?></option>
+                <?php endforeach; ?>
+            </select>
+        </label>
+        &nbsp;<label><?= $escaper->escapeHtml(__('IP')) ?> <input type="text" name="ip" class="admin__control-text" size="16" value="<?= $escaper->escapeHtmlAttr($filters['ip']) ?>"/></label>
+        &nbsp;<label><?= $escaper->escapeHtml(__('Email')) ?> <input type="text" name="email" class="admin__control-text" size="24" value="<?= $escaper->escapeHtmlAttr($filters['email']) ?>"/></label>
+        &nbsp;<label><?= $escaper->escapeHtml(__('Quote ID')) ?> <input type="text" name="quote" class="admin__control-text" size="8" value="<?= $escaper->escapeHtmlAttr($filters['quote']) ?>"/></label>
+        &nbsp;<label><?= $escaper->escapeHtml(__('Payment method code')) ?> <input type="text" name="method" class="admin__control-text" size="14" value="<?= $escaper->escapeHtmlAttr($filters['method']) ?>"/></label>
+        &nbsp;<button type="submit" class="action-secondary"><span><?= $escaper->escapeHtml(__('Filter')) ?></span></button>
+        &nbsp;<a href="<?= $escaper->escapeUrl($viewModel->getFormAction()) ?>"><?= $escaper->escapeHtml(__('Reset')) ?></a>
+    </div>
+</form>
+
+<div class="admin__data-grid-header">
+    <p><strong><?= $escaper->escapeHtml(__('%1 failed attempts match these filters.', $total)) ?></strong>
+        <?= $escaper->escapeHtml(__('Times are shown in the store time zone. The email filter matches the full address, also when emails are stored masked.')) ?></p>
+</div>
+
+<div class="admin__data-grid-wrap">
+    <?php foreach ($tops as $column => $info): ?>
+        <?php $topRows = $viewModel->getTop($column); ?>
+        <table class="data-grid">
+            <thead>
+            <tr>
+                <th class="data-grid-th"><?= $escaper->escapeHtml($info[0]) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Failures')) ?></th>
+            </tr>
+            </thead>
+            <tbody>
+            <?php if (!$topRows): ?>
+                <tr class="data-grid-tr-no-data"><td class="empty-text" colspan="2"><?= $escaper->escapeHtml(__('None in this period.')) ?></td></tr>
+            <?php else: ?>
+                <?php foreach ($topRows as $top): ?>
+                    <tr>
+                        <td><a href="<?= $escaper->escapeUrl($viewModel->getUrl([$info[1] => $top['value']])) ?>"><?= $escaper->escapeHtml($top['label']) ?></a></td>
+                        <td><?= (int)$top['cnt'] ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            <?php endif; ?>
+            </tbody>
+        </table>
+    <?php endforeach; ?>
+</div>
+
+<div class="admin__data-grid-wrap">
+    <table class="data-grid">
+        <thead>
+        <tr>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Time')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('IP Address')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Email')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Customer')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Quote / Order #')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Method')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Amount')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Card')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Source')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Error')) ?></th>
+        </tr>
+        </thead>
+        <tbody>
+        <?php if (!$total): ?>
+            <tr class="data-grid-tr-no-data">
+                <td class="empty-text" colspan="10"><?= $escaper->escapeHtml(__('No failed payments recorded for these filters.')) ?></td>
+            </tr>
+        <?php else: ?>
+            <?php foreach ($rows as $row): ?>
+                <?php
+                $card = trim(implode(' ', array_filter([
+                    (string)$row->getData('card_type'),
+                    (string)$row->getData('card_bin') !== '' ? (string)$row->getData('card_bin') . '...' : '',
+                    (string)$row->getData('card_last4') !== '' ? '...' . (string)$row->getData('card_last4') : '',
+                ])));
+                $customerId = (int)$row->getData('customer_id');
+                ?>
+                <tr>
+                    <td><?= $escaper->escapeHtml($viewModel->formatDate($row->getData('created_at'))) ?></td>
+                    <td title="<?= $escaper->escapeHtmlAttr((string)$row->getData('user_agent')) ?>">
+                        <a href="<?= $escaper->escapeUrl($viewModel->getUrl(['ip' => (string)$row->getData('ip')])) ?>"><?= $escaper->escapeHtml((string)$row->getData('ip')) ?></a>
+                    </td>
+                    <td>
+                        <?php if ((string)$row->getData('email_hash') !== ''): ?>
+                            <a href="<?= $escaper->escapeUrl($viewModel->getUrl(['email' => (string)$row->getData('email_hash')])) ?>"><?= $escaper->escapeHtml((string)$row->getData('customer_email')) ?></a>
+                        <?php endif; ?>
+                    </td>
+                    <td><?= $customerId > 0 ? $escaper->escapeHtml(__('ID %1', $customerId)) : $escaper->escapeHtml(__('Guest')) ?></td>
+                    <td>
+                        <?php if ((int)$row->getData('quote_id') > 0): ?>
+                            <a href="<?= $escaper->escapeUrl($viewModel->getUrl(['quote' => (int)$row->getData('quote_id')])) ?>"><?= (int)$row->getData('quote_id') ?></a>
+                        <?php endif; ?>
+                        <?php if ((string)$row->getData('reserved_order_id') !== ''): ?>
+                            / <?= $escaper->escapeHtml((string)$row->getData('reserved_order_id')) ?>
+                        <?php endif; ?>
+                    </td>
+                    <td><?= $escaper->escapeHtml((string)$row->getData('payment_method')) ?></td>
+                    <td><?= $escaper->escapeHtml($viewModel->formatAmount($row->getData('amount'), $row->getData('currency'))) ?></td>
+                    <td><?= $escaper->escapeHtml($card) ?></td>
+                    <td><?= $escaper->escapeHtml((string)$row->getData('area')) ?></td>
+                    <td title="<?= $escaper->escapeHtmlAttr((string)$row->getData('exception_class')) ?>"><?= $escaper->escapeHtml((string)$row->getData('error_message')) ?></td>
+                </tr>
+            <?php endforeach; ?>
+        <?php endif; ?>
+        </tbody>
+    </table>
+</div>
+<?php if ($lastPage > 1): ?>
+    <div class="admin__data-grid-pager-wrap">
+        <?php if ($page > 1): ?>
+            <a href="<?= $escaper->escapeUrl($viewModel->getUrl(['p' => 1])) ?>"><?= $escaper->escapeHtml(__('First')) ?></a>
+            &nbsp;<a href="<?= $escaper->escapeUrl($viewModel->getUrl(['p' => $page - 1])) ?>"><?= $escaper->escapeHtml(__('Previous')) ?></a>
+        <?php endif; ?>
+        &nbsp;<?= $escaper->escapeHtml(__('Page %1 of %2', $page, $lastPage)) ?>&nbsp;
+        <?php if ($page < $lastPage): ?>
+            <a href="<?= $escaper->escapeUrl($viewModel->getUrl(['p' => $page + 1])) ?>"><?= $escaper->escapeHtml(__('Next')) ?></a>
+            &nbsp;<a href="<?= $escaper->escapeUrl($viewModel->getUrl(['p' => $lastPage])) ?>"><?= $escaper->escapeHtml(__('Last')) ?></a>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>

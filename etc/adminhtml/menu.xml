@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Mconnect_FailedPaymentLog::log" title="Failed Payments" translate="title" module="Mconnect_FailedPaymentLog" sortOrder="80" parent="Magento_Sales::sales_operation" action="mconnect_failedpayment/log/index" resource="Mconnect_FailedPaymentLog::log"/>
+    </menu>
+</config>

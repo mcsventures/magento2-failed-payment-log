@@ -1,0 +1,28 @@
+<!--@subject {{trans "Failed payments spike: %failures in %minutes minutes" failures=$failures minutes=$window_minutes}} @-->
+<!--@vars {
+"var failures":"Failures in Window",
+"var window_minutes":"Window in Minutes",
+"var threshold":"Threshold",
+"var distinct_ips":"Distinct IP Addresses",
+"var distinct_carts":"Distinct Carts",
+"var top_ips":"Top IP Addresses",
+"var top_emails":"Top Emails",
+"var top_methods":"Top Payment Methods",
+"var time":"Time of Check",
+"var cooldown_minutes":"Minutes Between Alerts"
+} @-->
+
+<p>{{trans "Your Magento store recorded %failures failed order attempts in the last %minutes minutes. The alert threshold is %threshold." failures=$failures minutes=$window_minutes threshold=$threshold}}</p>
+
+<table cellpadding="4" cellspacing="0" border="0">
+    <tr><td><strong>{{trans "Time of check"}}</strong></td><td>{{var time|escape}}</td></tr>
+    <tr><td><strong>{{trans "Distinct IP addresses"}}</strong></td><td>{{var distinct_ips|escape}}</td></tr>
+    <tr><td><strong>{{trans "Distinct carts"}}</strong></td><td>{{var distinct_carts|escape}}</td></tr>
+    <tr><td valign="top"><strong>{{trans "Top IP addresses"}}</strong></td><td>{{var top_ips|escape|nl2br}}</td></tr>
+    <tr><td valign="top"><strong>{{trans "Top emails"}}</strong></td><td>{{var top_emails|escape|nl2br}}</td></tr>
+    <tr><td valign="top"><strong>{{trans "Payment methods"}}</strong></td><td>{{var top_methods|escape|nl2br}}</td></tr>
+</table>
+
+<p>{{trans "Many failures from few IP addresses or one cart, with small amounts, usually mean card testing. Open Sales > Operations > Failed Payments for the full list."}}</p>
+
+<p>{{trans "You get at most one of these emails every %cooldown minutes." cooldown=$cooldown_minutes}}</p>

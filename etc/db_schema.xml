@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="mconnect_failed_payment_log" resource="default" engine="innodb" comment="M-Connect Failed Payment Log">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true" comment="Entity ID"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At UTC"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" identity="false" default="0" comment="Store ID"/>
+        <column xsi:type="int" name="quote_id" unsigned="true" nullable="true" identity="false" comment="Quote ID"/>
+        <column xsi:type="varchar" name="reserved_order_id" nullable="false" length="64" default="" comment="Reserved Order Number"/>
+        <column xsi:type="int" name="customer_id" unsigned="true" nullable="true" identity="false" comment="Customer ID"/>
+        <column xsi:type="smallint" name="is_guest" unsigned="true" nullable="false" identity="false" default="1" comment="Guest Checkout"/>
+        <column xsi:type="varchar" name="customer_email" nullable="false" length="255" default="" comment="Customer Email, may be masked"/>
+        <column xsi:type="varchar" name="email_hash" nullable="false" length="64" default="" comment="SHA-256 of Lower Case Email"/>
+        <column xsi:type="varchar" name="ip" nullable="false" length="45" default="" comment="Client IP"/>
+        <column xsi:type="varchar" name="user_agent" nullable="false" length="255" default="" comment="User Agent"/>
+        <column xsi:type="varchar" name="area" nullable="false" length="32" default="" comment="Area Code"/>
+        <column xsi:type="varchar" name="payment_method" nullable="false" length="128" default="" comment="Payment Method Code"/>
+        <column xsi:type="decimal" name="amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Grand Total"/>
+        <column xsi:type="varchar" name="currency" nullable="false" length="3" default="" comment="Quote Currency"/>
+        <column xsi:type="varchar" name="card_type" nullable="false" length="32" default="" comment="Card Type"/>
+        <column xsi:type="varchar" name="card_bin" nullable="false" length="8" default="" comment="Card BIN"/>
+        <column xsi:type="varchar" name="card_last4" nullable="false" length="4" default="" comment="Card Last 4"/>
+        <column xsi:type="varchar" name="error_message" nullable="false" length="1000" default="" comment="Error Message"/>
+        <column xsi:type="varchar" name="exception_class" nullable="false" length="255" default="" comment="Exception Class"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <index referenceId="MCONNECT_FAILED_PAYMENT_LOG_CREATED_AT" indexType="btree">
+            <column name="created_at"/>
+        </index>
+        <index referenceId="MCONNECT_FAILED_PAYMENT_LOG_IP_CREATED_AT" indexType="btree">
+            <column name="ip"/>
+            <column name="created_at"/>
+        </index>
+        <index referenceId="MCONNECT_FAILED_PAYMENT_LOG_EMAIL_HASH_CREATED_AT" indexType="btree">
+            <column name="email_hash"/>
+            <column name="created_at"/>
+        </index>
+        <index referenceId="MCONNECT_FAILED_PAYMENT_LOG_QUOTE_ID_CREATED_AT" indexType="btree">
+            <column name="quote_id"/>
+            <column name="created_at"/>
+        </index>
+    </table>
+</schema>

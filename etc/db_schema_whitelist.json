@@ -1,0 +1,35 @@
+{
+    "mconnect_failed_payment_log": {
+        "column": {
+            "entity_id": true,
+            "created_at": true,
+            "store_id": true,
+            "quote_id": true,
+            "reserved_order_id": true,
+            "customer_id": true,
+            "is_guest": true,
+            "customer_email": true,
+            "email_hash": true,
+            "ip": true,
+            "user_agent": true,
+            "area": true,
+            "payment_method": true,
+            "amount": true,
+            "currency": true,
+            "card_type": true,
+            "card_bin": true,
+            "card_last4": true,
+            "error_message": true,
+            "exception_class": true
+        },
+        "index": {
+            "MCONNECT_FAILED_PAYMENT_LOG_CREATED_AT": true,
+            "MCONNECT_FAILED_PAYMENT_LOG_IP_CREATED_AT": true,
+            "MCONNECT_FAILED_PAYMENT_LOG_EMAIL_HASH_CREATED_AT": true,
+            "MCONNECT_FAILED_PAYMENT_LOG_QUOTE_ID_CREATED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}
