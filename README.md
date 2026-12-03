@@ -25,19 +25,25 @@ Magento itself writes "Placing an Order failed" lines to `var/log/exception.log`
 Errors inside the module are caught and written to `var/log/failed_payment_log.log`. A full disk or a broken mail server never changes what happens at checkout.
 
 <!-- mcm-screenshots:start -->
+## Video guide
+
+[![Failed Payment Log for Magento 2 video guide](docs/guide-poster.jpg)](docs/guide.mp4)
+
+Click the image to watch the video guide (MP4).
+
 ## Screenshots
 
-![Failed Payment Log for Magento 2: Failed payments list](docs/failed-payments-list.png)
-*Failed payments list*
+![Failed Payment Log for Magento 2: Failed payments with the top IPs, emails and carts](docs/failed-payments-list.png)
+*Failed payments with the top IPs, emails and carts* Every failed order placement is logged. The top lists show at a glance whether one IP, one email or one cart is behind most of the failures, which is how card testing looks.
 
-![Failed Payment Log for Magento 2: Failed payments by ip](docs/failed-payments-by-ip.png)
-*Failed payments by ip*
+![Failed Payment Log for Magento 2: All attempts from one IP](docs/failed-payments-by-ip.png)
+*All attempts from one IP* Click an IP to see only its attempts, with the masked email, cart, payment method, amount, source and the exact error the customer got.
 
-![Failed Payment Log for Magento 2: Failed payments full page](docs/failed-payments-full-page.png)
-*Failed payments full page*
+![Failed Payment Log for Magento 2: The full log for a period](docs/failed-payments-full-page.png)
+*The full log for a period* Below the top lists, each attempt has its own row, newest first. Emails are stored masked by default, and filtering by full address still works.
 
 ![Failed Payment Log for Magento 2: Settings](docs/settings.png)
-*Settings*
+*Settings* Logging and email masking are on by default. Set the spike alert threshold, time window and pause between alerts so you hear about an attack within minutes.
 
 ![Failed Payment Log for Magento 2, step by step](docs/flow.gif)
 
