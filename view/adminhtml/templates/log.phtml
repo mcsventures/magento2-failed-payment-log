@@ -59,7 +59,7 @@ $tops = [
             <?php else: ?>
                 <?php foreach ($topRows as $top): ?>
                     <tr>
-                        <td><a href="<?= $escaper->escapeUrl($viewModel->getUrl([$info[1] => $top['value']])) ?>"><?= $escaper->escapeHtml($top['label']) ?></a></td>
+                        <td><a href="<?= $escaper->escapeUrl($viewModel->getUrl(['ip' => '', 'email' => '', 'quote' => '', 'method' => '', $info[1] => $top['value']])) ?>"><?= $escaper->escapeHtml($top['label']) ?></a></td>
                         <td><?= (int)$top['cnt'] ?></td>
                     </tr>
                 <?php endforeach; ?>

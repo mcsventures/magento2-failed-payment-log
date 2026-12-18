@@ -3,7 +3,7 @@
     "description": "Keeps a searchable log of failed Magento 2 order and payment attempts (IP, email, cart, method, amount, error) and emails you when failures spike, so card-testing attacks show up in the admin.",
     "type": "magento2-module",
     "license": "MIT",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "keywords": ["magento", "magento2", "security", "payment", "card-testing", "carding"],
     "homepage": "https://www.mconnectmedia.com",
     "require": {
