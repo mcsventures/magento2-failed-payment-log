@@ -57,7 +57,7 @@ Click the image to watch the video guide (MP4).
 - Payment pages hosted by the gateway that redirect back after a decline, without an exception in Magento, are not logged.
 - Every exception from `placeOrder()` is logged, card declines and other errors alike. An out-of-stock item or a missing address shows up too. The error column tells you which is which.
 - Most modern gateways tokenize the card in the browser and never send the BIN or last 4 to Magento before the charge. For those, the card columns stay empty.
-- If your store sits behind a proxy or CDN that Magento is not set up to trust, or a headless front end places orders from one server, every row shows that one IP address. Configure the real client IP header first.
+- If your store sits behind a proxy or CDN that Magento is not set up to trust, or a headless front end places orders from one server, every row shows that one IP address. Configure the real client IP header first. When you set the client IP header, also pass the exact IP addresses of your proxies as `trustedProxies` to `Magento\Framework\HTTP\PhpEnvironment\RemoteAddress` (ranges are not supported). With only `alternativeHeaders` set, Magento uses the first address in `X-Forwarded-For`, which any visitor can fake, so the IP address in a row can be false. Block direct access to the web server too, or a visitor can skip the proxy and send the header themselves.
 - Nothing is sent to any outside server. The alert goes only to the addresses you set.
 
 ## Settings
